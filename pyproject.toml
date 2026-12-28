@@ -1,0 +1,13 @@
+[project]
+name = "goosekicker"
+version = "0.1.0"
+description = "A Discord Bot for Bad People"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "discord-py>=2.7.1",
+]
+
+[tool.black]
+line-length = 120
+skip-string-normalization = true

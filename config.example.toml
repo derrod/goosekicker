@@ -1,0 +1,40 @@
+[bot]
+token = ""
+# Only use when there's a single test guild rather than deployment
+guild = ""
+log_level = "info"
+# number of requests that can be processed at once
+concurrency_limit = 3
+# where temporary files are stored
+cache_dir = "/tmp/goosekicker/cache"
+render_dir = "/tmp/goosekicker/render"
+# maximum cache size in MiB, oldest files will get deleted if we go over
+cache_size = 1024
+# where assets are stored
+asset_dir = "assets"
+
+[encoding]
+encoder = "libsvtav1"
+# If in $PATH a plain binary name works
+ffmpeg_path = "ffmpeg"
+# Decoder/filter graph threads
+threads = 2
+
+[encoding.params]
+# these get passed to ffmpeg as "-<key> <value>" pairs
+preset = 8
+crf = 32
+svtav1-params = "fast-decode=2:lp=4"
+
+[assets]
+[assets.classic]
+name = "Kick into the Sun"
+file = "assets_tgp.mkv"
+default = true
+# frame-rate in num/den
+fps = [24000, 1001]
+
+[assets.footie]
+name = "Let Pochettino Kick Them"
+file = "assets_wc.mkv"
+fps = [30, 1]
