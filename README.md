@@ -8,7 +8,7 @@ It's a bot that will make a GIF (well, AVIF) of your friend's avatar getting kic
 
 ## Why
 
-I don't remember anymore.
+Because it's fun!
 
 ## How
 
@@ -21,6 +21,15 @@ The bot works by combining multiple layers with the avatar:
 When combined using an unholy ffmpeg `filter_complex` incanation this gets us the following:
 
 ![output](repo/output.png)
+
+# Setup
+
+The bot requires Python 3.14. The easiest way to run it is via `uv`:
+```bash
+uv run src/main.py config.toml
+```
+
+Assets are not included.
 
 ## Asset Creation
 
@@ -79,7 +88,7 @@ ffmpeg \
   -slices 4 \
   -r 24000/1001 \
   -c:v:3 copy \
-  -y assets_tgp.mkv \
+  -y assets_tgp.mkv
 ````
 The `filter_complex` here splits the UV map into two separate 16-bit grayscale streams that are normalised to the `0-1023` range FFmpeg wants, and the matte is converted to 8-bit grayscale. UV and Matte streams are encoded as lossless FFV1 again, and the base video is just copied.
 
